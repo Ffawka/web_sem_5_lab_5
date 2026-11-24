@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Перенести первые занятия</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; }
+        h1 { color: #333; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; }
+        label { display: block; margin-top: 12px; color: #333; }
+        input[type="text"] { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { margin-top: 16px; padding: 10px 20px; background: #4a90e2; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #357ab8; }
+        .hint { color: #888; font-size: 0.9em; margin-top: 4px; }
+        .result { margin-top: 20px; padding: 15px; background: #e8f5e9; border-left: 4px solid #4caf50; }
+        .error { margin-top: 20px; padding: 15px; background: #ffebee; border-left: 4px solid #f44336; color: #c62828; }
+        .back { display: inline-block; margin-top: 20px; color: #4a90e2; }
+        .footer { margin-top: 30px; padding-top: 15px; border-top: 1px solid #ddd; font-size: 0.9em; color: #666; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Операция 5. Перенести первые занятия в конец дня</h1>
+    <p>Для указанных дней недели первое по порядку занятие станет последним.</p>
+
+    <form method="post" th:action="@{/app/move}">
+        <label>Дни недели (через запятую):</label>
+        <input type="text" name="days" placeholder="Monday,Tuesday" required>
+        <div class="hint">Например: Monday,Tuesday,Friday</div>
+        <button type="submit">Перенести</button>
+    </form>
+
+    <div class="error" th:if="${error}" th:text="${error}"></div>
+    <div class="result" th:if="${success}" th:text="${success}"></div>
+
+    <a class="back" th:href="@{/app/index}">← На главную</a>
+
+    <div class="footer">
+        <div>Количество посещений: <b th:text="${session.visitCount}">0</b></div>
+        <div>Предыдущий визит: <b th:text="${session.lastVisitFormatted}">—</b></div>
+    </div>
+</div>
+</body>
+</html>

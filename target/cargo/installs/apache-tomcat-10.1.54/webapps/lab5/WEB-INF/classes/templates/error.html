@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ошибка — Система управления расписанием</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .error-container { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; max-width: 500px; }
+        h1 { color: #d9534f; font-size: 4em; margin: 0; }
+        p { color: #666; font-size: 1.1em; margin-bottom: 20px; }
+        .details { background: #f8d7da; color: #721c24; padding: 15px; border-radius: 4px; font-family: monospace; margin-bottom: 20px; word-wrap: break-word; text-align: left; }
+        a { display: inline-block; padding: 10px 20px; background: #4a90e2; color: white; text-decoration: none; border-radius: 4px; transition: background 0.3s; }
+        a:hover { background: #357abd; }
+    </style>
+</head>
+<body>
+<div class="error-container">
+    <h1>Упс!</h1>
+    <h2>Произошла критическая ошибка</h2>
+    <p>К сожалению, при обработке вашего запроса произошел сбой. Пожалуйста, попробуйте позже.</p>
+
+    <!-- Сюда выводится причина ошибки -->
+    <div class="details" th:if="${errorMessage}" th:text="${errorMessage}">
+        Не удалось соединиться с базой данных
+    </div>
+
+    <a th:href="@{/app/index}">Вернуться на главную</a>
+</div>
+</body>
+</html>

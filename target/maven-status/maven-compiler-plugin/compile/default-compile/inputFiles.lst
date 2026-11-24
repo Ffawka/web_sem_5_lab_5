@@ -8,6 +8,7 @@ C:\Users\Fafka\Documents\repos\Web_sem_5\lab5\src\main\java\model\StudentGroup.j
 C:\Users\Fafka\Documents\repos\Web_sem_5\lab5\src\main\java\model\Teacher.java
 C:\Users\Fafka\Documents\repos\Web_sem_5\lab5\src\main\java\util\JpaConnector.java
 C:\Users\Fafka\Documents\repos\Web_sem_5\lab5\src\main\java\util\ThymeleafConfig.java
+C:\Users\Fafka\Documents\repos\Web_sem_5\lab5\src\main\java\web\AppContextListener.java
 C:\Users\Fafka\Documents\repos\Web_sem_5\lab5\src\main\java\web\command\AssignTeacherCommand.java
 C:\Users\Fafka\Documents\repos\Web_sem_5\lab5\src\main\java\web\command\Command.java
 C:\Users\Fafka\Documents\repos\Web_sem_5\lab5\src\main\java\web\command\CommandFactory.java

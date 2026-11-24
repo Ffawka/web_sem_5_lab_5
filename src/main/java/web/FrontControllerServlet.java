@@ -68,15 +68,27 @@ public class FrontControllerServlet extends HttpServlet {
             return;
         }
 
-        // 3: Передаем управление команде
+        // 3. Передаём управление команде
         try {
-            // Вызываем метод execute у выбранного контроллера (например, AssignTeacherCommand)
             command.execute(req, resp);
         } catch (Exception e) {
-            // Если внутри команды произошла ошибка (например, упала БД), логируем её
-            logger.error("Ошибка выполнения команды " + pathInfo, e);
-            // Пробрасываем ошибку дальше, Tomcat покажет страницу 500
-            throw new ServletException(e);
+            // Логируем ошибку с полным стектрейсом (для разработчика)
+            logger.error("КРИТИЧЕСКАЯ ОШИБКА при выполнении команды " + pathInfo, e);
+
+            // Показываем пользователю красивую страницу ошибки
+            try {
+                org.thymeleaf.TemplateEngine engine = util.ThymeleafConfig.getTemplateEngine(req.getServletContext());
+                org.thymeleaf.context.WebContext ctx = util.ThymeleafConfig.createWebContext(req, resp);
+
+                // Передаем понятный текст ошибки в HTML
+                ctx.setVariable("errorMessage", "Детали сбоя: " + e.getMessage());
+
+                resp.setContentType("text/html;charset=UTF-8");
+                resp.setStatus(500); // Статус 500 - Внутренняя ошибка сервера
+                engine.process("error", ctx, resp.getWriter());
+            } catch (Exception ex) {
+                throw new ServletException(e);
+            }
         }
     }
 
