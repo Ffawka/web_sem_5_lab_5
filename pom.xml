@@ -75,7 +75,7 @@
     <build>
         <finalName>lab5</finalName>
 
-        <!-- ЯВНО УКАЗЫВАЕМ MAVEN, ЧТО НУЖНО КОПИРОВАТЬ РЕСУРСЫ -->
+        <!-- указываем maven что нужно копировать ресурсы -->
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
