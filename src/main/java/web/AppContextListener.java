@@ -23,7 +23,7 @@ public class AppContextListener implements ServletContextListener {
 
     @Override
     public void contextDestroyed(ServletContextEvent sce) {
-        logger.info("ОСТАНОВКА ВЕБ-ПРИЛОЖЕНИЯ: Система управления расписанием");
+        logger.info("остановка веб-приложения: Система управления расписанием");
         util.JpaConnector.shutdown(); // Корректно закрываем соединения с БД
     }
 }

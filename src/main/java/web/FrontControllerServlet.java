@@ -73,7 +73,7 @@ public class FrontControllerServlet extends HttpServlet {
             command.execute(req, resp);
         } catch (Exception e) {
             // Логируем ошибку с полным стектрейсом (для разработчика)
-            logger.error("КРИТИЧЕСКАЯ ОШИБКА при выполнении команды " + pathInfo, e);
+            logger.error("Ошибка при выполнении команды " + pathInfo, e);
 
             // Показываем пользователю красивую страницу ошибки
             try {
