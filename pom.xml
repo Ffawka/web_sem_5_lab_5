@@ -74,6 +74,14 @@
 
     <build>
         <finalName>lab5</finalName>
+
+        <!-- ЯВНО УКАЗЫВАЕМ MAVEN, ЧТО НУЖНО КОПИРОВАТЬ РЕСУРСЫ -->
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+        </resources>
+
         <plugins>
             <!-- Плагин компилятора -->
             <plugin>
@@ -110,14 +118,12 @@
                     <container>
                         <containerId>tomcat10x</containerId>
                         <type>installed</type>
-                        <!-- Явная ссылка для быстрого скачивания Tomcat -->
                         <zipUrlInstaller>
                             <url>https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/10.1.54/tomcat-10.1.54.zip</url>
                         </zipUrlInstaller>
                     </container>
                     <configuration>
                         <type>standalone</type>
-                        <!-- Путь установки (должен совпадать с распакованной папкой) -->
                         <home>${project.build.directory}/cargo/installs/apache-tomcat-10.1.54</home>
                     </configuration>
                     <deployables>
