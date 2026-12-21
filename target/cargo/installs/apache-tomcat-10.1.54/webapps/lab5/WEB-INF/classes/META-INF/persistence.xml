@@ -13,6 +13,7 @@
         <class>model.StudentGroup</class>
         <class>model.Discipline</class>
         <class>model.Lesson</class>
+        <class>model.User</class>
 
         <properties>
             <!-- Настройки подключения к MS SQL Server -->
@@ -24,6 +25,7 @@
             <property name="jakarta.persistence.jdbc.password" value="SuperPassword"/>
 
             <!-- Диалект Hibernate для SQL Server -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
             <property name="hibernate.dialect" value="org.hibernate.dialect.SQLServerDialect"/>
             <property name="hibernate.show_sql" value="true"/>
             <property name="hibernate.format_sql" value="true"/>

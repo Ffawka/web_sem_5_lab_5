@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Регистрация — Расписание</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+    .container { max-width: 420px; margin: 60px auto; background: #fff; padding: 30px; border-radius: 8px; }
+    h1 { color: #333; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; }
+    label { display: block; margin-top: 12px; color: #333; }
+    input[type="text"], input[type="password"], select { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 10px 20px; width: 100%; background: #4a90e2; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #357ab8; }
+    .error { margin-top: 16px; padding: 12px; background: #ffebee; border-left: 4px solid #f44336; color: #c62828; }
+    .success { margin-top: 16px; padding: 12px; background: #e8f5e9; border-left: 4px solid #4caf50; color: #2e7d32; }
+    .links { margin-top: 16px; text-align: center; }
+    .links a { color: #4a90e2; }
+    .hint { font-size: 0.85em; color: #888; margin-top: 4px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Регистрация</h1>
+
+  <form method="post" th:action="@{/app/register}">
+    <label>Логин:</label>
+    <input type="text" name="login" required minlength="3" maxlength="64">
+
+    <label>Пароль:</label>
+    <input type="password" name="password" required minlength="4">
+
+    <label>Подтвердите пароль:</label>
+    <input type="password" name="confirmPassword" required minlength="4">
+
+    <label>Роль (для демонстрации лабы):</label>
+    <select name="role">
+      <option value="USER" selected>USER — доступ к операциям</option>
+      <option value="GUEST">GUEST — только просмотр главной</option>
+      <option value="ADMIN">ADMIN — полный доступ</option>
+    </select>
+    <div class="hint">В реальной системе роль назначается администратором.</div>
+
+    <button type="submit">Зарегистрироваться</button>
+  </form>
+
+  <div class="error" th:if="${error}" th:text="${error}"></div>
+  <div class="success" th:if="${success}" th:text="${success}"></div>
+
+  <div class="links">
+    <a th:href="@{/app/login}">← Уже есть аккаунт? Войти</a>
+  </div>
+</div>
+</body>
+</html>

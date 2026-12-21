@@ -33,7 +33,7 @@
     <div class="error" th:if="${error}" th:text="${error}"></div>
     <div class="result" th:if="${success}" th:text="${success}"></div>
 
-    <a class="back" th:href="@{/app/index}">← На главную</a>
+    <a class="back" th:href="@{/app/home}">← На главную</a>
 
     <div class="footer">
         <div>Количество посещений: <b th:text="${session.visitCount}">0</b></div>

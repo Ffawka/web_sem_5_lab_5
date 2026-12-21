@@ -19,11 +19,17 @@ public final class CommandFactory {
      * Здесь мы регистрируем все наши команды.
      */
     static {
-        // Главная страница
-        COMMANDS.put("/",            new IndexCommand());
-        COMMANDS.put("/index",       new IndexCommand());
+        // Главная страница (переименована с index на home по заданию ЛР6)
+        COMMANDS.put("/",         new HomeCommand());
+        COMMANDS.put("/home",     new HomeCommand());
 
-        // Регистрация 5 операций из лабораторной работы
+        // Аутентификация / регистрация / выход
+        COMMANDS.put("/login",    new LoginCommand());
+        COMMANDS.put("/register", new RegisterCommand());
+        COMMANDS.put("/logout",   new LogoutCommand());
+        COMMANDS.put("/403",      new ForbiddenCommand());
+
+        // 5 операций из лабораторной работы №5
         COMMANDS.put("/teachers",    new ShowActiveTeachersCommand());
         COMMANDS.put("/disciplines", new ShowGroupDisciplinesCommand());
         COMMANDS.put("/days",        new ShowDaysByAuditoryCountCommand());
